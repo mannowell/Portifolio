@@ -33,6 +33,8 @@
 
     <meta name="theme-color" content="#0b0614">
     <link rel="icon" type="image/x-icon" href="./img/favicon.ico">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./img/icon.svg">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,7 +100,7 @@
     <section id="home" class="hero">
         <div class="hero-content">
             <div class="hero-text">
-                <span class="hero-badge"><span class="pulse-dot"></span> Open to freelance</span>
+                <span class="hero-badge"><span class="pulse-dot"></span> Aberto a oportunidades</span>
                 <h1 class="hero-title">
                     Wellison<br>
                     <span class="gradient-text">de Oliveira</span>
@@ -117,9 +119,9 @@
                     <a href="./assets/CV-Wellison-Oliveira.pdf" class="btn btn-glass" download="CV-Wellison-Oliveira.pdf"><i class="fas fa-download"></i> Baixar CV</a>
                 </div>
                 <div class="hero-stats">
-                    <div class="hero-stat"><span class="hero-stat-num">48+</span><span class="hero-stat-label">Repositórios</span></div>
-                    <div class="hero-stat"><span class="hero-stat-num">6+</span><span class="hero-stat-label">Anos de Experiência</span></div>
-                    <div class="hero-stat"><span class="hero-stat-num">100%</span><span class="hero-stat-label">Autodidata</span></div>
+                    <div class="hero-stat"><span class="hero-stat-num" id="hero-repo-count">—</span><span class="hero-stat-label">Repositórios públicos</span></div>
+                    <div class="hero-stat"><span class="hero-stat-num">5</span><span class="hero-stat-label">Apps web publicados</span></div>
+                    <div class="hero-stat"><span class="hero-stat-num">PT</span><span class="hero-stat-label">Base em Portugal</span></div>
                 </div>
             </div>
             <div class="hero-visual">
@@ -130,7 +132,7 @@
                     <div class="profile-float float-1"><i class="fab fa-python"></i></div>
                     <div class="profile-float float-2"><i class="fab fa-docker"></i></div>
                     <div class="profile-float float-3"><i class="fas fa-brain"></i></div>
-                    <div class="profile-status"><span class="pulse-dot"></span> Disponível — Upwork</div>
+                    <div class="profile-status"><span class="pulse-dot"></span> Portugal · trabalho remoto</div>
                 </div>
             </div>
         </div>
@@ -148,24 +150,24 @@
                 <div class="about-intro reveal">
                     <div class="about-role gradient-text">AI Automation Developer & DevOps Engineer</div>
                     <div class="about-stats">
-                        <div class="about-stat"><strong>48+</strong><span>Repositórios</span></div>
-                        <div class="about-stat"><strong>6+</strong><span>Anos de Exp.</span></div>
-                        <div class="about-stat"><strong>100%</strong><span>Autodidata</span></div>
+                        <div class="about-stat"><strong id="about-repo-count">—</strong><span>Repos públicos</span></div>
+                        <div class="about-stat"><strong>5</strong><span>Apps publicados</span></div>
+                        <div class="about-stat"><strong>PT</strong><span>Portugal</span></div>
                     </div>
                     <div class="about-social">
-                        <a href="https://wa.me/351965563654" target="_blank" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                        <a href="https://github.com/mannowell" target="_blank" class="social-btn" title="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://www.upwork.com" target="_blank" class="social-btn" title="Upwork"><i class="fab fa-upwork"></i></a>
-                        <a href="https://www.linkedin.com/in/wellison-nascimento-79ba6b65/" target="_blank" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/351912975305" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://github.com/mannowell" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="mailto:wellison.nascimento@hotmail.com" class="social-btn" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="https://www.linkedin.com/in/wellison-nascimento-79ba6b65/" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                     </div>
                 </div>
                 <div class="about-text reveal">
-                    <h3 class="about-heading">5+ anos construindo soluções end-to-end</h3>
+                    <h3 class="about-heading">Soluções end-to-end, do suporte à automação</h3>
                     <p>Desenvolvedor autodidata especializado em <strong>automação com IA</strong> e infraestrutura.
                         Com experiência sólida em Python, Docker, n8n, LLMs e desenvolvimento Full Stack, crio soluções
                         desde a infraestrutura até a interface — incluindo <strong>chatbots com agentes de IA</strong>,
                         pipelines de dados e sistemas de monitoramento.</p>
-                    <p>Stack atual: <strong>Multi-agent AI systems (OpenClaw)</strong>, Docker/Dokploy, N8N workflows,
+                    <p>Stack atual: <strong>agentes e automações com IA</strong>, Docker, n8n workflows,
                         React/React Native, APIs com Python, Web Scraping e automação de processos. Metodologias ágeis,
                         foco em clean code e disponibilidade para projetos freelance e consultoria.</p>
                 </div>
@@ -191,33 +193,27 @@
             </div>
             <div class="skills-grid">
                 <div class="skill-item reveal">
-                    <div class="skill-top"><span class="skill-name"><i class="fab fa-python skill-icon"></i> Python</span><span class="skill-pct" data-target="90">0%</span></div>
-                    <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+                    <div class="skill-top"><span class="skill-name"><i class="fab fa-python skill-icon"></i> Python</span></div>
                     <p class="skill-desc">Automação, scripts, APIs, web scraping</p>
                 </div>
                 <div class="skill-item reveal">
-                    <div class="skill-top"><span class="skill-name"><i class="fab fa-docker skill-icon"></i> Docker</span><span class="skill-pct" data-target="85">0%</span></div>
-                    <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+                    <div class="skill-top"><span class="skill-name"><i class="fab fa-docker skill-icon"></i> Docker</span></div>
                     <p class="skill-desc">Containers, deploy, CI/CD</p>
                 </div>
                 <div class="skill-item reveal">
-                    <div class="skill-top"><span class="skill-name"><i class="fas fa-brain skill-icon"></i> AI & LLMs</span><span class="skill-pct" data-target="85">0%</span></div>
-                    <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+                    <div class="skill-top"><span class="skill-name"><i class="fas fa-brain skill-icon"></i> AI & LLMs</span></div>
                     <p class="skill-desc">OpenAI, Claude, RAG, AI Agents</p>
                 </div>
                 <div class="skill-item reveal">
-                    <div class="skill-top"><span class="skill-name"><i class="fas fa-code-branch skill-icon"></i> n8n / Make</span><span class="skill-pct" data-target="90">0%</span></div>
-                    <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+                    <div class="skill-top"><span class="skill-name"><i class="fas fa-code-branch skill-icon"></i> n8n / Make</span></div>
                     <p class="skill-desc">Workflow automation, integrações</p>
                 </div>
                 <div class="skill-item reveal">
-                    <div class="skill-top"><span class="skill-name"><i class="fab fa-js skill-icon"></i> JavaScript</span><span class="skill-pct" data-target="75">0%</span></div>
-                    <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+                    <div class="skill-top"><span class="skill-name"><i class="fab fa-js skill-icon"></i> JavaScript</span></div>
                     <p class="skill-desc">Frontend, Node.js, APIs</p>
                 </div>
                 <div class="skill-item reveal">
-                    <div class="skill-top"><span class="skill-name"><i class="fab fa-git-alt skill-icon"></i> Git & GitHub</span><span class="skill-pct" data-target="80">0%</span></div>
-                    <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+                    <div class="skill-top"><span class="skill-name"><i class="fab fa-git-alt skill-icon"></i> Git & GitHub</span></div>
                     <p class="skill-desc">Controle de versão, CI/CD</p>
                 </div>
             </div>
@@ -236,46 +232,46 @@
             <div class="section-head reveal">
                 <span class="section-tag">Projetos</span>
                 <h2 class="section-title">Projetos <span class="gradient-text">desenvolvidos</span></h2>
-                <a href="https://github.com/mannowell" target="_blank" class="section-link">Ver GitHub Completo <i class="fas fa-arrow-right"></i></a>
+                <a href="https://github.com/mannowell" target="_blank" rel="noopener noreferrer" class="section-link">Ver GitHub Completo <i class="fas fa-arrow-right"></i></a>
             </div>
             <div class="projects-grid">
                 <article class="project-card reveal">
                     <div class="project-card-top"><span class="project-emoji">🤖</span><span class="project-badge">AI</span></div>
-                    <h3>Hermes AI Assistant</h3>
-                    <p>AI personal assistant running 24/7 on Docker. Telegram/WhatsApp integration, smart home control, browser automation, image generation, OCR, and 30+ automated workflows.</p>
+                    <h3>Bot assistente pessoal (Telegram + n8n)</h3>
+                    <p>Bot pessoal no Telegram ligado a workflows n8n: captura de ideias, lembretes, tarefas e estado dos serviços da VM. Token só por variável de ambiente e acesso restrito por lista de utilizadores autorizados.</p>
                     <div class="project-tags"><span>Python</span><span>Docker</span><span>LLMs</span><span>Telegram API</span><span>n8n</span></div>
-                    <a href="https://github.com/mannowell" target="_blank" class="project-link-btn">Ver Código <i class="fab fa-github"></i></a>
+                    <a href="https://github.com/mannowell/telegram-bot" target="_blank" rel="noopener noreferrer" class="project-link-btn">Ver Código <i class="fab fa-github"></i></a>
                 </article>
                 <article class="project-card reveal">
                     <div class="project-card-top"><span class="project-emoji">⚡</span><span class="project-badge">Automation</span></div>
                     <h3>n8n Workflow Automation</h3>
-                    <p>15+ automated workflows connecting Google Sheets, Notion, Slack, email, and social media. Data sync, report generation, lead capture, and notification systems.</p>
+                    <p>Workflows n8n auto-hospedados (Docker numa VM) para publicar conteúdo, ligar bots e automatizar tarefas do dia a dia, com erros explícitos em vez de dados de exemplo.</p>
                     <div class="project-tags"><span>n8n</span><span>API Integration</span><span>Automation</span><span>Python</span></div>
-                    <a href="https://github.com/mannowell" target="_blank" class="project-link-btn">Ver Código <i class="fab fa-github"></i></a>
+                    <a href="https://github.com/mannowell" target="_blank" rel="noopener noreferrer" class="project-link-btn">Ver Código <i class="fab fa-github"></i></a>
                 </article>
                 <article class="project-card reveal">
                     <div class="project-card-top"><span class="project-emoji">📱</span><span class="project-badge">Mobile</span></div>
                     <h3>Lista Compras Pro</h3>
                     <p>Mobile app for smart shopping lists with price history, market comparison, and offline-first sync. Built with Ionic + Vue + Capacitor for Android & iOS.</p>
                     <div class="project-tags"><span>Ionic</span><span>Vue</span><span>Capacitor</span><span>SQLite</span></div>
-                    <a href="https://github.com/mannowell/lista-compras-pro" target="_blank" class="project-link-btn">Ver Código <i class="fab fa-github"></i></a>
+                    <a href="https://github.com/mannowell/lista-compras-pro" target="_blank" rel="noopener noreferrer" class="project-link-btn">Ver Código <i class="fab fa-github"></i></a>
                 </article>
                 <article class="project-card reveal">
-                    <div class="project-card-top"><span class="project-emoji">🇵🇹</span><span class="project-badge badge-green">Em Produção</span></div>
+                    <div class="project-card-top"><span class="project-emoji">🇵🇹</span><span class="project-badge badge-green">Projeto</span></div>
                     <h3>Guia Imigração PT → ES</h3>
-                    <p>Plataforma web interativa para planejamento de mudança Portugal → Espanha. Comparativo de cidades, checklists de documentação, informações de vistos e monitoramento de mudanças legislativas via web scraping e IA.</p>
+                    <p>Plataforma web interativa para planejamento de mudança Portugal → Espanha. Comparativo de cidades, checklists de documentação, informações de vistos e checklists e comparativos gerados a partir de dados recolhidos.</p>
                     <div class="project-tags"><span>Python</span><span>Streamlit</span><span>Docker</span><span>Firecrawl</span><span>Nginx</span></div>
                     <div class="project-links">
-                        <a href="https://github.com/mannowell/imigracao-pt-es" target="_blank" class="project-link-btn">Demo <i class="fas fa-external-link-alt"></i></a>
-                        <a href="https://github.com/mannowell/imigracao-pt-es" target="_blank" class="project-link-btn">Código <i class="fab fa-github"></i></a>
+                        <a href="https://github.com/mannowell/imigracao-pt-es" target="_blank" rel="noopener noreferrer" class="project-link-btn">Demo <i class="fas fa-external-link-alt"></i></a>
+                        <a href="https://github.com/mannowell/imigracao-pt-es" target="_blank" rel="noopener noreferrer" class="project-link-btn">Código <i class="fab fa-github"></i></a>
                     </div>
                 </article>
                 <article class="project-card reveal">
                     <div class="project-card-top"><span class="project-emoji">🏥</span><span class="project-badge">Full Stack</span></div>
                     <h3>VetAdmin — Clinic Management</h3>
-                    <p>Complete veterinary clinic management system with 3NF database, digital records, prescriptions, billing, and interactive dashboard.</p>
+                    <p>Sistema de gestão de clínica veterinária: clientes, pets, agendamentos, prontuário e histórico/vacinas, com autenticação e base PostgreSQL.</p>
                     <div class="project-tags"><span>Node.js</span><span>PostgreSQL</span><span>3NF</span><span>Chart.js</span></div>
-                    <a href="https://github.com/mannowell/ClinicWeb" target="_blank" class="project-link-btn">Ver Código <i class="fab fa-github"></i></a>
+                    <a href="https://github.com/mannowell/ClinicWeb" target="_blank" rel="noopener noreferrer" class="project-link-btn">Ver Código <i class="fab fa-github"></i></a>
                 </article>
                 <article class="project-card reveal">
                     <div class="project-card-top"><span class="project-emoji">💰</span><span class="project-badge">Online</span></div>
@@ -283,48 +279,41 @@
                     <p>Aplicativo premium com controle de moedas (EUR/BRL) em tempo real. Efeito Glassmorphism.</p>
                     <div class="project-tags"><span>React 19</span><span>Local Storage</span><span>Glassmorphism</span></div>
                     <div class="project-links">
-                        <a href="https://mannowell.github.io/Gerenciador_Finance/" target="_blank" class="project-link-btn">Demo <i class="fas fa-external-link-alt"></i></a>
-                        <a href="https://github.com/mannowell/Gerenciador_Finance" target="_blank" class="project-link-btn">Código <i class="fab fa-github"></i></a>
+                        <a href="https://mannowell.github.io/Gerenciador_Finance/" target="_blank" rel="noopener noreferrer" class="project-link-btn">Demo <i class="fas fa-external-link-alt"></i></a>
+                        <a href="https://github.com/mannowell/Gerenciador_Finance" target="_blank" rel="noopener noreferrer" class="project-link-btn">Código <i class="fab fa-github"></i></a>
                     </div>
                 </article>
             </div>
 
             <h3 class="sub-heading reveal">Mais projetos</h3>
             <div class="projects-list reveal">
-                <a href="https://mannowell.github.io/ValSalgados/" target="_blank" class="list-item"><span class="list-icon">🛒</span><span class="list-name">Projeto VALSALGADOS</span><span class="list-tag">Online</span></a>
-                <a href="https://mannowell.github.io/agua/" target="_blank" class="list-item"><span class="list-icon">💧</span><span class="list-name">Água Mineral Oliveira</span><span class="list-tag">Online</span></a>
+                <a href="https://mannowell.github.io/ValSalgados/" target="_blank" rel="noopener noreferrer" class="list-item"><span class="list-icon">🛒</span><span class="list-name">Projeto VALSALGADOS</span><span class="list-tag">Online</span></a>
+                <a href="https://mannowell.github.io/agua/" target="_blank" rel="noopener noreferrer" class="list-item"><span class="list-icon">💧</span><span class="list-name">Água Mineral Oliveira</span><span class="list-tag">Online</span></a>
                 <div class="list-item"><span class="list-icon">🐾</span><span class="list-name">Silvestre App (Gestão)</span></div>
                 <div class="list-item"><span class="list-icon">💼</span><span class="list-name">JobMatch Pro (SaaS)</span></div>
-                <a href="https://mannowell.github.io/AgroStock/" target="_blank" class="list-item"><span class="list-icon">🌾</span><span class="list-name">AgroStock API</span><span class="list-tag">Online (Demo API)</span></a>
-                <a href="https://mannowell.github.io/Planejador_Eat/" target="_blank" class="list-item"><span class="list-icon">🍽️</span><span class="list-name">Planejador Alimentar Eat</span><span class="list-tag">Completo</span></a>
-                <a href="https://mannowell.github.io/pechinchoso/" target="_blank" class="list-item"><span class="list-icon">🏷️</span><span class="list-name">Pechinchoso App</span><span class="list-tag">Online (Web Demo)</span></a>
+                <a href="https://mannowell.github.io/AgroStock/" target="_blank" rel="noopener noreferrer" class="list-item"><span class="list-icon">🌾</span><span class="list-name">AgroStock API</span><span class="list-tag">Online (Demo API)</span></a>
+                <a href="https://mannowell.github.io/Planejador_Eat/" target="_blank" rel="noopener noreferrer" class="list-item"><span class="list-icon">🍽️</span><span class="list-name">Planejador Alimentar Eat</span><span class="list-tag">Completo</span></a>
+                <a href="https://mannowell.github.io/pechinchoso/" target="_blank" rel="noopener noreferrer" class="list-item"><span class="list-icon">🏷️</span><span class="list-name">Pechinchoso App</span><span class="list-tag">Online (Web Demo)</span></a>
             </div>
 
-            <h3 class="sub-heading reveal">Projetos Open Source</h3>
-            <div class="projects-grid">
-                <article class="project-card reveal">
-                    <div class="project-card-top"><span class="project-emoji">🎓</span><span class="project-badge badge-purple">Open Source</span></div>
-                    <h3>Uni-Event</h3>
-                    <p>Plataforma de gestão de eventos universitários com React Native, Expo & Firebase. Real-time attendance tracking, QR code check-ins, event analytics, push notifications, leaderboards e role-based access control. Contribuição ativa com PR aberto (#568).</p>
-                    <div class="project-tags"><span>React Native</span><span>Expo</span><span>Firebase</span></div>
-                </article>
-                <article class="project-card reveal">
-                    <div class="project-card-top"><span class="project-emoji">🛡️</span><span class="project-badge badge-purple">6 Issues Abertas</span></div>
-                    <h3>ZeroEye</h3>
-                    <p>Trade risk monitor com bounty system para diagnósticos, testing e security hardening. Projeto focado em segurança com recompensas pagas por vulnerabilidades encontradas. 6 issues aguardando contribuidores.</p>
-                    <div class="project-tags"><span>Security</span><span>Python</span><span>Bounties</span></div>
-                </article>
+            <h3 class="sub-heading reveal">Apps web publicados</h3>
+            <div class="projects-list reveal">
+                <a href="https://canivete-suico-rho.vercel.app" target="_blank" rel="noopener noreferrer" class="list-item"><span class="list-icon">🧰</span><span class="list-name">Canivete Suíço (utilitários + PWA)</span><span class="list-tag">Online</span></a>
+                <a href="https://cardapio-rho-nine.vercel.app" target="_blank" rel="noopener noreferrer" class="list-item"><span class="list-icon">🍽️</span><span class="list-name">Cardápio (PWA)</span><span class="list-tag">Online</span></a>
+                <a href="https://cinefilo-gules.vercel.app" target="_blank" rel="noopener noreferrer" class="list-item"><span class="list-icon">🎬</span><span class="list-name">Cinéfilo (gestor de filmes/séries)</span><span class="list-tag">Online</span></a>
+                <a href="https://filmes-lyart.vercel.app" target="_blank" rel="noopener noreferrer" class="list-item"><span class="list-icon">🎞️</span><span class="list-name">Filmes (catálogo + lista pessoal)</span><span class="list-tag">Online</span></a>
+                <a href="https://castrapet-six.vercel.app" target="_blank" rel="noopener noreferrer" class="list-item"><span class="list-icon">🐾</span><span class="list-name">CastraPet (cadastro de campanhas)</span><span class="list-tag">Online</span></a>
             </div>
 
             <div class="github-stats reveal">
                 <h3 class="sub-heading"><i class="fab fa-github"></i> Atividade no GitHub</h3>
                 <div class="stats-container">
                     <div class="stat"><i class="fab fa-github"></i><span class="stat-num" id="repo-count">—</span><span class="stat-label">Repositórios</span></div>
-                    <div class="stat"><i class="fas fa-code-branch"></i><span class="stat-num" id="commit-count">100+</span><span class="stat-label">Commits</span></div>
+                    <div class="stat"><i class="fas fa-user-plus"></i><span class="stat-num" id="following-count">—</span><span class="stat-label">A seguir</span></div>
                     <div class="stat"><i class="fas fa-star"></i><span class="stat-num" id="star-count">—</span><span class="stat-label">Estrelas</span></div>
                     <div class="stat"><i class="fas fa-users"></i><span class="stat-num" id="follower-count">—</span><span class="stat-label">Seguidores</span></div>
                 </div>
-                <a href="https://github.com/mannowell" target="_blank" class="btn btn-primary"><i class="fab fa-github"></i> Ver GitHub Completo</a>
+                <a href="https://github.com/mannowell" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fab fa-github"></i> Ver GitHub Completo</a>
             </div>
         </div>
     </section>
@@ -388,21 +377,21 @@
             <div class="section-head reveal">
                 <span class="section-tag">Contato</span>
                 <h2 class="section-title">Vamos trabalhar <span class="gradient-text">juntos!</span></h2>
-                <p class="section-sub">Preencha o formulário abaixo. Responderei em até 24 horas!</p>
+                <p class="section-sub">Preencha o formulário abaixo ou use os contactos diretos.</p>
             </div>
             <div class="contact-grid">
                 <div class="contact-info reveal">
                     <div class="contact-item"><i class="fas fa-map-marker-alt contact-icon"></i><div><h4>Localização</h4><p>Portugal / Trabalho Remoto</p></div></div>
                     <div class="contact-item"><i class="fas fa-envelope contact-icon"></i><div><h4>Email</h4><p>wellison.nascimento@hotmail.com</p></div></div>
-                    <div class="contact-item"><i class="fas fa-phone-alt contact-icon"></i><div><h4>Telefone</h4><p>+351 965 563 654</p></div></div>
-                    <div class="contact-item"><i class="fab fa-whatsapp contact-icon"></i><div><h4>WhatsApp</h4><p>+351 965 563 654</p></div></div>
+                    <div class="contact-item"><i class="fas fa-phone-alt contact-icon"></i><div><h4>Telefone</h4><p>+351 912 975 305</p></div></div>
+                    <div class="contact-item"><i class="fab fa-whatsapp contact-icon"></i><div><h4>WhatsApp</h4><p>+351 912 975 305</p></div></div>
                     <div class="contact-social">
                         <h4>Conecte-se</h4>
                         <div class="about-social">
-                            <a href="https://www.linkedin.com/in/wellison-nascimento-79ba6b65/" target="_blank" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                            <a href="https://github.com/mannowell" target="_blank" class="social-btn" title="GitHub"><i class="fab fa-github"></i></a>
-                            <a href="https://www.instagram.com/wellison.nascimento/" target="_blank" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
-                            <a href="https://www.facebook.com/wellison.nascimento.7/" target="_blank" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.linkedin.com/in/wellison-nascimento-79ba6b65/" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://github.com/mannowell" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="https://www.instagram.com/wellison.nascimento/" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/wellison.nascimento.7/" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                         </div>
                     </div>
                     <p class="contact-note"><i class="fas fa-lock"></i> Seus dados estão seguros. Não compartilho informações.</p>
@@ -445,7 +434,7 @@
                     <div class="contact-alternatives">
                         <p class="alternative-title">Prefere contato direto?</p>
                         <div class="alternative-buttons">
-                            <a href="https://wa.me/351965563654?text=Ol%C3%A1%20Wellison!%20Vi%20seu%20portfolio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" class="btn btn-green"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                            <a href="https://wa.me/351912975305?text=Ol%C3%A1%20Wellison!%20Vi%20seu%20portfolio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="btn btn-green"><i class="fab fa-whatsapp"></i> WhatsApp</a>
                             <a href="mailto:wellison.nascimento@hotmail.com" class="btn btn-glass"><i class="fas fa-envelope"></i> Email Direto</a>
                         </div>
                     </div>

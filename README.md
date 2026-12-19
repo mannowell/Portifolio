@@ -1,47 +1,47 @@
-# 👨‍💻 Portfólio - Wellison Oliveira
+# Portfólio — Wellison Oliveira (Manno)
 
-> **Desenvolvedor Front End & Técnico de Suporte em Informática**
+Site pessoal estático (HTML/CSS/JavaScript, sem build), publicado em
+**https://mannowell.github.io/Portifolio/** a partir deste repositório.
+É instalável como PWA (`manifest.webmanifest` + `sw.js`).
 
-Bem-vindo ao repositório do meu Portfólio Pessoal! Este projeto foi desenvolvido para apresentar minha **trajetória profissional**, **formação acadêmica** e os **projetos reais** que desenvolvi ao longo da minha carreira. 
+Apresenta trajetória, skills e projetos reais: automação com IA e n8n,
+Python/Docker, suporte técnico/helpdesk e apps web publicados
+(Canivete Suíço, Cardápio, Cinéfilo, Filmes e CastraPet, na Vercel).
 
-O site conta com um design moderno, utilizando animações de entrada (AOS), tema em *Dark Mode* elegante e estrutura totalmente responsiva.
+## Stack
 
----
+- HTML5 semântico, CSS3 (Flexbox/Grid), JavaScript ES6+ vanilla
+- Font Awesome e Google Fonts via CDN (sem AOS — não é usado)
+- Estatísticas do GitHub via API pública (`api.github.com/users/mannowell`);
+  se a API falhar, a página mostra "—", nunca números inventados
+- Formulário de contacto via StaticForms (chave pública de formulário no
+  HTML, com honeypot anti-spam); alternativas diretas: email e WhatsApp
 
-## 🚀 Tecnologias e Ferramentas
+## Correr localmente
 
-Minha stack principal e as tecnologias utilizadas no desenvolvimento desta *Landing Page*:
+```bash
+python3 -m http.server 8000
+# abrir http://localhost:8000
+```
 
-- **Frontend Core:** HTML5 Semântico, CSS3 (Flexbox/Grid), JavaScript (ES6+)
-- **Bibliotecas:** FontAwesome (Ícones), AOS (Animações CSS)
-- **Hospedagem:** GitHub Pages
-- **Design Tools:** Glassmorphism, UI/UX focado em usabilidade
+## Testes
 
----
+```bash
+python3 -m unittest discover -s tests -v
+```
 
-## 💼 Experiência & Formação
+Verificam: referências locais existentes, âncoras internas válidas,
+`rel="noopener noreferrer"` em links `target="_blank"`, manifesto PWA
+válido e ausência do número de telefone antigo.
 
-Com mais de **5 anos na área de tecnologia**, minha jornada engloba:
+## Contactos
 
-- **🎓 Formação em Desenvolvimento Web:** Especialização atual pela ETIC em HTML, CSS, JS, React e Node.js.
-- **👨‍🔧 Suporte de TI:** Experiência prática com resolução de problemas de hardware e software em Portugal.
-- **💻 Desenvolvimento Freelance:** Criação de sites comercias interativos, formulários complexos e integrações API.
+- Email: wellison.nascimento@hotmail.com
+- WhatsApp: [+351 912 975 305](https://wa.me/351912975305)
+- LinkedIn: [wellison-nascimento](https://www.linkedin.com/in/wellison-nascimento-79ba6b65/)
+- GitHub: [mannowell](https://github.com/mannowell)
 
----
+## Licença
 
-## 🛠️ Meus Principais Projetos (Destaques)
-
-1. **[Projeto VALSALGADOS](https://github.com/mannowell/val)** - Website interativo focado em design UI moderno e dinâmico (*HTML/CSS/JS*).
-2. **[Água Mineral Oliveira](https://github.com/mannowell/agua)** - Site comercial para vendas corporativas, escalando o front-end (*Animações e CSS3*).
-3. **[CastraPet Form](https://github.com/mannowell/wellison)** - Sistema de cadastro e coleta de dados com validação de CPF e integração via CEP (*JavaScript*).
-
----
-
-## 📫 Vamos Conversar!
-
-Tem um projeto em mente ou gostaria de conhecer mais sobre o meu trabalho? Não hesite em me contatar:
-
-- 📧 **Email:** wellison.nascimento@hotmail.com
-- 📱 **WhatsApp:** [+351 965 563 654](https://wa.me/351965563654)
-- 💼 **LinkedIn:** [wellison-nascimento](https://www.linkedin.com/in/wellison-nascimento-79ba6b65/)
-
+Código sob licença MIT (ver `LICENSE`). Conteúdo pessoal (fotografias, CV e
+texto biográfico) é propriedade de Wellison Oliveira.

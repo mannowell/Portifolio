@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
     initBackToTop();
     initCurrentYear();
     initContactForm();
+    initPWA();
     setupRealTimeValidation();
 });
 
@@ -118,8 +119,8 @@ function initSkillBars() {
             if (entry.isIntersecting) {
                 const fill = entry.target;
                 const width = fill.getAttribute('data-width');
-                const pct = fill.closest('.skill-item').querySelector('.skill-pct');
-                animatePct(pct, width);
+                const pct = fill.closest('.skill-item')?.querySelector('.skill-pct');
+                if (pct) animatePct(pct, width);
                 setTimeout(() => fill.style.width = width + '%', 200);
                 observer.unobserve(fill);
             }
@@ -151,6 +152,7 @@ function initCounters() {
             if (entry.isIntersecting) {
                 const el = entry.target;
                 const text = el.textContent.replace(/[^0-9]/g, '');
+                if (!text) return;
                 const num = parseInt(text) || 0;
                 const suffix = el.textContent.replace(/[0-9]/g, '');
                 animateCounter(el, num, suffix);
@@ -191,23 +193,14 @@ async function initGitHubStats() {
             }
         } catch (_) { }
 
-        const stats = {
-            repos: data.public_repos || '48+',
-            followers: data.followers || '5+',
-            stars: totalStars || '1',
-            commits: '100+'
-        };
-
-        updateElement('repo-count', stats.repos);
-        updateElement('follower-count', stats.followers);
-        updateElement('star-count', stats.stars);
-        updateElement('commit-count', stats.commits);
+        updateElement('repo-count', data.public_repos ?? '—');
+        updateElement('hero-repo-count', data.public_repos ?? '—');
+        updateElement('about-repo-count', data.public_repos ?? '—');
+        updateElement('follower-count', data.followers ?? '—');
+        updateElement('following-count', data.following ?? '—');
+        updateElement('star-count', totalStars);
     } catch (err) {
-        console.warn('GitHub stats unavailable:', err);
-        updateElement('repo-count', '48+');
-        updateElement('follower-count', '5+');
-        updateElement('star-count', '1');
-        updateElement('commit-count', '100+');
+        console.warn('GitHub stats unavailable:', err); // mantem '—', sem numeros inventados
     }
 }
 
@@ -243,12 +236,8 @@ function initContactForm() {
     const phoneInput = document.getElementById('phone');
 
     if (phoneInput) {
-        phoneInput.addEventListener('input', function () {
-            let value = this.value.replace(/\D/g, '').slice(0, 15);
-            if (value.length > 2) value = '(' + value.slice(0, 2) + ') ' + value.slice(2);
-            if (value.length > 9) value = value.slice(0, 10) + '-' + value.slice(10);
-            this.value = value;
-        });
+        phoneInput.setAttribute('autocomplete', 'tel');
+        phoneInput.setAttribute('inputmode', 'tel');
     }
 
     form.addEventListener('submit', async function (e) {
@@ -280,7 +269,7 @@ function initContactForm() {
             const hasError = responseData && (responseData.success === false || responseData.error);
 
             if (isSuccess && !hasError) {
-                showFormMessage('✅ Mensagem enviada com sucesso! Responderei em até 24 horas.', 'success');
+                showFormMessage('✅ Mensagem enviada com sucesso!', 'success');
                 form.reset();
             } else {
                 showFormMessage('❌ Erro ao enviar mensagem. Tente novamente.', 'error');
@@ -359,4 +348,8 @@ function clearErrors() {
     document.querySelectorAll('.error-message.visible').forEach(el => el.classList.remove('visible'));
 }
 
-console.log('🚀 Portfolio Wellison Oliveira — Modelo 3 iniciado!');
+function initPWA() {
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW nao registado:', err));
+    }
+}
