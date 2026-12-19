@@ -1,0 +1,25 @@
+{
+  "name": "Wellison Oliveira — Portfólio",
+  "short_name": "Portfólio",
+  "description": "Portfólio de Wellison Oliveira (Manno): automação com IA, Python, Docker, n8n e suporte técnico.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0614",
+  "theme_color": "#0b0614",
+  "icons": [
+    {
+      "src": "./img/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./img/manno.png",
+      "sizes": "246x242",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
